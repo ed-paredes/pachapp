@@ -129,7 +129,7 @@ slice (O1+O2, then O3, then O4) on branch `feat/offline-app` from `main` `c57d9c
   current directory for cmd.exe (start in `$env:TEMP`); Gradle `OutOfMemoryError: Metaspace` building four ABIs
   (now `-Xmx3g`, Metaspace 1g, `--max-workers=2`, `arm64-v8a` only via `-Abis`); a stale daemon from the OOM run
   locked `R.jar` (parent stopped the leftover Gradle/Kotlin daemons; Android Studio was not running). Fourth run:
-  APK built, `pachapp-1.0.0-20261004-1412.apk` 43 MB. Not yet installed on the phone.
+  APK built, the release APK (43 MB). Not yet installed on the phone.
 - 2026-10-04: native reviews: O1+O2 `c57d9cd..15ce70f` `review-e4db09458c68c040` and O3 `15ce70f..7616bf5`
   `review-dc8ec5ab9817c603`, both owner granted, reliability, approved and acknowledged (burned) in a detached
   review worktree `~/code/pachapp-worktrees/review-o1o2`. Their non-blocking findings -> task O5. Stacked PRs

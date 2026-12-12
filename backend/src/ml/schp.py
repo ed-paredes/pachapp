@@ -16,16 +16,30 @@ Peike Li), as repackaged for inference by https://github.com/Zheng-Chong/CatVTON
 Hugging Face repo `zhengchong/CatVTON` hosts the checkpoints loaded here (those files
 carry CC BY-NC-SA 4.0 there; non-commercial, like the other parsers in the evaluation).
 
-MIT licence notice of the original code:
+MIT licence of the original code, reproduced in full (also in
+`backend/THIRD_PARTY_NOTICES.md`):
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy of this
-    software and associated documentation files (the "Software"), to deal in the
-    Software without restriction, including without limitation the rights to use, copy,
-    modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
-    and to permit persons to whom the Software is furnished to do so, subject to the
-    following conditions: The above copyright notice and this permission notice shall be
-    included in all copies or substantial portions of the Software. THE SOFTWARE IS
-    PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+    MIT License
+
+    Copyright (c) 2020 Peike Li
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
 
 Importing this module imports torch; `ml.garment_parse.build_parser` imports it lazily.
 Checkpoints are downloaded once into the Hugging Face cache (configure it with
