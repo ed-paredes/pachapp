@@ -181,7 +181,7 @@ def test_erode_alpha_shrinks_opaque_region() -> None:
     assert np.asarray(erode_alpha(rgba, 0).getchannel("A")).sum() == 10 * 10 * 255
 
 
-# --- shared vocabulary of the FASHN / SCHP parsers ------------------------------------
+# --- shared vocabulary of the FASHN parser -------------------------------------------
 
 FASHN_RAW = [
     "background", "face", "hair", "top", "dress", "skirt", "pants", "belt", "bag", "hat",
@@ -204,17 +204,6 @@ def test_fashn_labels_map_to_shared_vocabulary() -> None:
     assert garment_classes(result, "top") == {"upper_clothes"}
     assert person_present(result)  # arms count as a person
     assert garment_classes(result, "shoes") == {"feet"}
-
-
-def test_schp_label_sets_normalise_like_atr() -> None:
-    from ml.schp import SCHP_VARIANTS
-
-    atr = [normalize_label(n) for n in SCHP_VARIANTS["atr"]["labels"]]
-    lip = [normalize_label(n) for n in SCHP_VARIANTS["lip"]["labels"]]
-    assert len(atr) == 18 and atr[4] == "upper_clothes" and atr[9] == "left_shoe"
-    assert len(lip) == 20 and lip[5] == "upper_clothes" and lip[7] == "coat"
-    assert garment_classes(_result([[7]], dict(enumerate(lip))), "outerwear") >= {"coat"}
-    assert garment_classes(_result([[10]], dict(enumerate(lip))), "one_piece") >= {"jumpsuits"}
 
 
 # --- subtract mode ---------------------------------------------------------------------
