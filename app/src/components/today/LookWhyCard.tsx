@@ -15,7 +15,6 @@ const SHUFFLE_ICON = {
   android: 'refresh',
   web: 'refresh',
 } as const;
-const PERSON_ICON = { ios: 'figure.stand', android: 'person', web: 'person' } as const;
 
 /** The "¿Cambiarlo por este?" question shown when today already has a logged outfit. */
 export type ReplaceQuestion = { busy: boolean; onConfirm: () => void; onCancel: () => void };
@@ -31,10 +30,6 @@ type LookWhyCardProps = {
   onWear?: () => void;
   /** "Otra sugerencia". The button is hidden when absent. */
   onShuffle?: () => void;
-  /** "Verlo puesto". The button is hidden when absent (try-on off, or nothing in the look to try). */
-  onTryOn?: () => void;
-  /** "Verlo puesto" is shown but off (offline without a saved render, or a render is in flight). */
-  tryOnDisabled?: boolean;
   /** "Me lo pongo" is shown but off (offline, or a request is running). */
   wearDisabled?: boolean;
   /** "Otra sugerencia" is shown but off. */
@@ -56,8 +51,6 @@ export function LookWhyCard({
   onOpenPiece,
   onWear,
   onShuffle,
-  onTryOn,
-  tryOnDisabled,
   wearDisabled,
   shuffleDisabled,
   note,
@@ -148,7 +141,7 @@ export function LookWhyCard({
             />
           </View>
         </View>
-      ) : onWear || onShuffle || onTryOn ? (
+      ) : onWear || onShuffle ? (
         <View style={styles.actions}>
           {onWear ? (
             <View style={styles.wear}>
@@ -160,27 +153,15 @@ export function LookWhyCard({
               />
             </View>
           ) : null}
-          {onTryOn || onShuffle ? (
+          {onShuffle ? (
             <View style={styles.secondary}>
-              {onTryOn ? (
-                <Button
-                  label="Verlo puesto"
-                  icon={PERSON_ICON}
-                  variant="secondary"
-                  onPress={onTryOn}
-                  disabled={tryOnDisabled}
-                  testID="try-on-button"
-                />
-              ) : null}
-              {onShuffle ? (
-                <Button
-                  icon={SHUFFLE_ICON}
-                  accessibilityLabel="Otra sugerencia"
-                  variant="secondary"
-                  onPress={onShuffle}
-                  disabled={shuffleDisabled}
-                />
-              ) : null}
+              <Button
+                icon={SHUFFLE_ICON}
+                accessibilityLabel="Otra sugerencia"
+                variant="secondary"
+                onPress={onShuffle}
+                disabled={shuffleDisabled}
+              />
             </View>
           ) : null}
         </View>

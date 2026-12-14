@@ -23,12 +23,6 @@ The rows follow `docs/specs/08-local-vision.md` and the upstream pages linked ab
 Check each upstream page for the current terms before redistributing or
 deploying commercially.
 
-## Files in this repository
-
-| Path | Licence |
-| --- | --- |
-| `app/assets/tryon-preview/*.webp` | Try-on previews rendered with CatVTON (CC BY-NC-SA 4.0) from Pexels photos; treated as CC BY-NC-SA 4.0 (non-commercial, share-alike). Shown only when the try-on is enabled, which it is not in this repository |
-
 ## Package dependencies
 
 npm (`app/package.json`) and Python (`backend/pyproject.toml`) dependencies

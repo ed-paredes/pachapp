@@ -18,7 +18,6 @@ import {
   useWardrobeVersion,
   type ApiProposal,
 } from './useGenerateOutfits';
-import { pruneTryOn } from './useTryOn';
 import { useWearLook, WearConflictError } from './useWearLook';
 
 /** What Hoy already showed from the day's batches (persisted with the outfits cache on native). */
@@ -88,7 +87,6 @@ export function useTodayLooks({ now, wardrobeSize, notify }: Options) {
   useEffect(() => {
     if (fresh) {
       pruneOutfits(queryClient, date, version);
-      pruneTryOn(queryClient);
     }
   }, [fresh, queryClient, date, version]);
 
