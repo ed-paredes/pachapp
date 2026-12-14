@@ -72,7 +72,7 @@ def test_parse_mask_modes() -> None:
     assert ce.parse_mask_modes("subtract,subtract") == ["subtract"]
     with pytest.raises(ce.EvalSetupError, match="unknown mask mode"):
         ce.parse_mask_modes("intersect,magic")
-    assert {"fashn", "schp-atr", "schp-lip"} <= set(ce.PARSER_KEYS)
+    assert "fashn" in ce.PARSER_KEYS
 
 
 def test_collect_photos_reads_categories_and_prefixes_keys(tmp_path: Path) -> None:

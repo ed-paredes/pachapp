@@ -21,10 +21,11 @@ Two layers, like `ml.background`:
   and run one inference at a time (VIS-REQ-025).
 
 Class names are normalised to lower snake case (`Upper-clothes` -> `upper_clothes`)
-into one shared vocabulary: the SegFormer/SCHP ATR names come from the model config,
+into one shared vocabulary: the SegFormer ATR names come from the model config,
 FASHN's `top`/`glasses` are aliased to `upper_clothes`/`sunglasses` (its `arms`,
-`legs`, `hands`, `feet`, `torso`, `jewelry` stay as they are), SCHP-LIP adds `coat`,
-`jumpsuits`, `socks`, `glove`, and U2Net-cloth is `upper` / `lower` / `full`.
+`legs`, `hands`, `feet`, `torso`, `jewelry` stay as they are), the LIP-style names
+`coat`, `jumpsuits`, `socks`, `glove` are kept in the vocabulary, and U2Net-cloth is
+`upper` / `lower` / `full`.
 """
 
 from __future__ import annotations
@@ -98,7 +99,7 @@ LIMB_CLASSES = frozenset(
 # FASHN label -> shared vocabulary (everything else keeps its own normalised name).
 FASHN_ALIASES = {"top": "upper_clothes", "glasses": "sunglasses"}
 # Clothing / carried-item class names of the ATR-style vocabularies (SegFormer b2/b3, FASHN
-# after aliasing, SCHP). `CLOTHING_CLASSES` adds U2Net-cloth's three coarse classes.
+# after aliasing). `CLOTHING_CLASSES` adds U2Net-cloth's three coarse classes.
 _ATR_CLOTHING = frozenset(
     {
         "hat",
@@ -111,7 +112,7 @@ _ATR_CLOTHING = frozenset(
         "right_shoe",
         "bag",
         "scarf",
-        # SCHP-LIP extras
+        # LIP-style extras
         "coat",
         "jumpsuits",
         "socks",
@@ -542,8 +543,8 @@ class U2NetClothParser:
 
 
 def build_parser(key: str, settings: Settings, device: str) -> GarmentParser:
-    """Parser for a method key: `segformer-b3`, `segformer-b2`, `u2net-cloth`, `fashn`,
-    `schp-atr` or `schp-lip`."""
+    """Parser for a method key: `segformer-b3`, `segformer-b2`, `u2net-cloth` or
+    `fashn`."""
     if key == "segformer-b3":
         return SegformerClothesParser(
             SEGFORMER_B3_MODEL,
@@ -567,11 +568,5 @@ def build_parser(key: str, settings: Settings, device: str) -> GarmentParser:
             device=device,
             short_name=key,
             aliases=FASHN_ALIASES,
-        )
-    if key in ("schp-atr", "schp-lip"):
-        from ml.schp import SchpParser  # imports torch: only when this parser is used
-
-        return SchpParser(
-            key.removeprefix("schp-"), revision=settings.ml_parse_schp_revision, device=device
         )
     raise ValueError(f"unknown parser {key!r}")

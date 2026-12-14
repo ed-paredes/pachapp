@@ -125,11 +125,9 @@ class Settings(BaseSettings):
     # evaluation report records which revision was loaded. A moving ref is rejected.
     ml_parse_b3_revision: str | None = None
     ml_parse_b2_revision: str | None = None
-    # FASHN Human Parser (fashn-ai/fashn-human-parser) and the SCHP checkpoints, hosted in
-    # zhengchong/CatVTON (SCHP/*.pth, also sha256-checked): commits verified on the Hub
-    # on 2026-10-05.
+    # FASHN Human Parser (fashn-ai/fashn-human-parser): commit verified on the Hub on
+    # 2026-10-05.
     ml_parse_fashn_revision: str | None = "1f80c34dbab321c5730dda5c3fea279fd3e97498"
-    ml_parse_schp_revision: str | None = "2969fcf85fe62f2036605716f0b56f0b81d01d79"
 
     # --- Virtual try-on (09-virtual-tryon.md §5.5) ---
     # CatVTON's pipeline is not a diffusers DiffusionPipeline (§12.9), so there is no
@@ -231,7 +229,6 @@ class Settings(BaseSettings):
             (self.ml_parse_b3_revision, "PACHAPP_ML_PARSE_B3_REVISION"),
             (self.ml_parse_b2_revision, "PACHAPP_ML_PARSE_B2_REVISION"),
             (self.ml_parse_fashn_revision, "PACHAPP_ML_PARSE_FASHN_REVISION"),
-            (self.ml_parse_schp_revision, "PACHAPP_ML_PARSE_SCHP_REVISION"),
             (self.tryon_base_revision, "PACHAPP_TRYON_BASE_REVISION"),
             (self.tryon_attn_revision, "PACHAPP_TRYON_ATTN_REVISION"),
         ):
