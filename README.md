@@ -29,7 +29,7 @@ Full toolchain spec: `docs/specs/01-dev-tooling.md`.
 
 ```bash
 cp .env.example .env
-# then fill PACHAPP_LLM_PROVIDER / PACHAPP_LLM_MODEL_ID / PACHAPP_LLM_API_KEY
+# PACHAPP_LLM_* are optional: only needed with PACHAPP_ML_LLM_FALLBACK=true (off by default)
 make install
 make migrate
 ```
