@@ -14,16 +14,12 @@ license every component marked "No" below.
 
 | Component | Used for | Licence | Commercial use | How it is used |
 | --- | --- | --- | --- | --- |
-| [CatVTON](https://github.com/Zheng-Chong/CatVTON) code and [`zhengchong/CatVTON`](https://huggingface.co/zhengchong/CatVTON) weights (including its `DensePose/` and `SCHP/` checkpoints) | Virtual try-on, try-on masks | CC BY-NC-SA 4.0 | No | External pinned clone (`make tryon-setup`); weights downloaded at runtime |
-| [DensePose](https://github.com/facebookresearch/detectron2/tree/main/projects/DensePose) (detectron2) code | Mannequin masks, via CatVTON's bundled copy | Apache 2.0 | Yes | Inside the external CatVTON clone |
-| [`booksforcharlie/stable-diffusion-inpainting`](https://huggingface.co/booksforcharlie/stable-diffusion-inpainting) (Stable Diffusion 1.5 inpainting) | Try-on base model | CreativeML OpenRAIL-M | Yes, subject to the licence's use restrictions | Downloaded at runtime |
 | [`fashn-ai/fashn-human-parser`](https://huggingface.co/fashn-ai/fashn-human-parser) (SegFormer-B4) | Garment-only cutout | NVIDIA SegFormer source licence | No | Downloaded at runtime |
 | `birefnet-general-lite` / `birefnet-general` via [rembg](https://github.com/danielgatis/rembg) | Background removal (default) | MIT | Yes | Downloaded at runtime |
 | `RMBG-2.0` | Background removal (opt-in only, `PACHAPP_ML_BG_MODEL=rmbg-2.0`) | Non-commercial | No | Downloaded at runtime only when enabled |
 | [`Marqo/marqo-fashionSigLIP`](https://huggingface.co/Marqo/marqo-fashionSigLIP) via open_clip | Embeddings and zero-shot tags | Apache 2.0 | Yes | Downloaded at runtime |
 
-The local-vision rows follow `docs/specs/08-local-vision.md`; the try-on rows
-follow `docs/specs/09-virtual-tryon.md` and the upstream pages linked above.
+The rows follow `docs/specs/08-local-vision.md` and the upstream pages linked above.
 Check each upstream page for the current terms before redistributing or
 deploying commercially.
 
@@ -31,8 +27,7 @@ deploying commercially.
 
 | Path | Licence |
 | --- | --- |
-| `assets/tryon/mannequins/*/person.png` | [Pexels License](https://www.pexels.com/license/); source URL in each `meta.json` |
-| `assets/tryon/mannequins/*/mask_*.png` | Derived from the CatVTON DensePose and SCHP weights; treated as CC BY-NC-SA 4.0 (non-commercial, share-alike) |
+| `app/assets/tryon-preview/*.webp` | Try-on previews rendered with CatVTON (CC BY-NC-SA 4.0) from Pexels photos; treated as CC BY-NC-SA 4.0 (non-commercial, share-alike). Shown only when the try-on is enabled, which it is not in this repository |
 
 ## Package dependencies
 

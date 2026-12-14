@@ -1,7 +1,7 @@
 """Model settings for the try-on dummy: the genders and the skin-tone palette.
 
-Torch-free, shared by the settings API, the capabilities endpoint and (V6c) the worker, which
-recolours the dummy once per tone.
+Torch-free and kept in pachapp for the stored owner settings (`GET`/`PATCH /settings`). The
+try-on itself lives in the separate pachapp-tryon repository.
 """
 
 from __future__ import annotations

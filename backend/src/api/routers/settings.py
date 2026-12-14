@@ -13,7 +13,7 @@ from sqlmodel import Session
 from api.deps import get_session
 from api.errors import INVALID_WEIGHTS, AppError, ErrorResponse
 from shared.models import Setting
-from tryon.tones import MAX_SKIN_TONE, MIN_SKIN_TONE, Gender
+from shared.tryon_tones import MAX_SKIN_TONE, MIN_SKIN_TONE, Gender
 
 router = APIRouter(tags=["settings"])
 

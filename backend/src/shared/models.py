@@ -240,7 +240,7 @@ class TryOnRender(SQLModel, table=True):
     claimed_at: datetime | None = Field(default=None, nullable=True)
     started_at: datetime | None = Field(default=None, nullable=True)
     finished_at: datetime | None = Field(default=None, nullable=True)
-    # Relative to the images root (`shared.storage.tryon_path`).
+    # Relative to the images root.
     img_path: str | None = Field(default=None, nullable=True)
     params: dict = Field(default_factory=dict, sa_column=Column(SAJSON, nullable=False))
     duration_ms: int | None = Field(default=None, nullable=True)
@@ -265,7 +265,7 @@ class Setting(SQLModel, table=True):
     duplicate_warning_threshold: float = Field(default=0.92, nullable=False)
     needs_review_threshold: float = Field(default=0.7, nullable=False)
     color_review_threshold: float = Field(default=0.7, nullable=False)
-    # Try-on dummy: which base to dress and the flat skin tone (tryon.tones).
+    # Try-on dummy: which base to dress and the flat skin tone (shared.tryon_tones).
     tryon_gender: str = Field(default="woman", nullable=False)
     tryon_skin_tone: int = Field(default=3, nullable=False)
     updated_at: datetime = Field(default_factory=_utcnow, nullable=False)

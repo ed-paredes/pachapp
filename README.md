@@ -252,4 +252,4 @@ A step-by-step manual testing guide for Hito A (upload a photo, see the garment 
 
 ## License
 
-P'achapp's source code is released under the [MIT License](LICENSE). Third-party models, ML code and the try-on mannequin assets keep their own licences, and several of them are non-commercial (CatVTON, its DensePose/SCHP weights, the FASHN human parser): see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before any commercial use.
+P'achapp's source code is released under the [MIT License](LICENSE). Third-party models and ML code keep their own licences, and some of them are non-commercial (the FASHN human parser, the try-on preview images): see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before any commercial use.
