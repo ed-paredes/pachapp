@@ -87,8 +87,8 @@ def deferred_step(_ctx: StepContext) -> None:
 
 @dataclass(frozen=True)
 class Pipeline:
-    """The step registry plus the models its steps keep resident, so the try-on can release
-    them (`tryon.memory.resident_unloaders`)."""
+    """The step registry plus the models its steps keep resident, so a caller can release
+    them."""
 
     steps: Mapping[JobStep, Step]
     cutout: CutoutEngine

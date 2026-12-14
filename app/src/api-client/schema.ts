@@ -323,13 +323,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Create Tryon
-         * @description 200 when the render is final (cached `done`, a permanent failure, or a failure that spent
-         *     its `MAX_RENDER_ATTEMPTS` tries less than `RETRY_COOLDOWN` ago); 202 when queued, in
-         *     progress, or re-queued after a failure (resubmitting a failed render retries it under the
-         *     same id; see `tryon.requests._reuse`).
-         */
+        /** Create Tryon */
         post: operations["create_tryon_tryon_post"];
         delete?: never;
         options?: never;
@@ -1776,31 +1770,13 @@ export interface operations {
                     "application/json": components["schemas"]["TryOnRead"];
                 };
             };
-            /** @description Render queued or still in progress */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TryOnRead"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
+            /** @description Validation Error */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
             /** @description Service Unavailable */
