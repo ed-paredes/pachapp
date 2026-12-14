@@ -95,7 +95,7 @@ as good, IoU 0.97-0.99), refining the tone look, changing config C or the spec v
   no studio background.
 - Switching gender re-renders on the other base; switching tone changes the image without a new CatVTON run.
 - Uploads keep priority; VRAM stays within the V1d budget (CatVTON unloaded before SegFormer).
-- All checks below pass; owner checks on web (localhost:8081) and phone (exp://<PC-LAN-IP>:8081).
+- All checks below pass; owner checks on web (localhost:8081) and phone (exp://localhost:8081).
 
 ## Route and checks
 

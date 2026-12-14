@@ -51,7 +51,7 @@ Delivery: one PR, a commit per task.
 - D1 b8b6517 (+ c86dc82): `scripts/dev.sh` + `make dev`, `make dev-phone`, `make dev-phone-check` (LAN preflight
   on `<ip>:<api port>/health` and Metro `/status`; on failure the admin PowerShell fix with the live WSL IP), an
   optional `EXPO_PORT` on `run-ui`, README "Quick start for testing". `make dev-phone-check
-  LAN_ENV_FILE=<main checkout>/.env.lan` against the running stack: "Phone ready … exp://<PC-LAN-IP>:8081".
+  LAN_ENV_FILE=<main checkout>/.env.lan` against the running stack: "Phone ready … exp://localhost:8081".
   Start/stop verified with stub servers on spare ports; real SIGINT checked by reading only.
 - D2 a723274: `gridColumns` edge tests (the floor is 2, not 1), `heroImageBox` pure helper + 8 tests, low-res
   note test on the retry path, `useImageTransition` follows live reduce-motion changes; optional thumbnail
