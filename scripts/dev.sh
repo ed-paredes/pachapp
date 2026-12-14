@@ -43,7 +43,7 @@ say() { printf '%s\n' "$*"; }
 # --- LAN helpers ---------------------------------------------------------
 
 lan_ip() {
-	# http://192.168.1.41:8000 -> 192.168.1.41
+	# http://<PC-LAN-IP>:8000 -> <PC-LAN-IP>
 	local rest="${api_url#*://}"
 	rest="${rest%%/*}"
 	printf '%s' "${rest%%:*}"

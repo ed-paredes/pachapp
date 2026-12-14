@@ -171,8 +171,8 @@ LAN IP, for example:
 
 ```bash
 PACHAPP_API_HOST=0.0.0.0
-EXPO_PUBLIC_API_BASE_URL=http://192.168.1.41:8000
-PACHAPP_CORS_ORIGINS=["http://localhost:8081","http://192.168.1.41:8081"]
+EXPO_PUBLIC_API_BASE_URL=http://<PC-LAN-IP>:8000
+PACHAPP_CORS_ORIGINS=["http://localhost:8081","http://<PC-LAN-IP>:8081"]
 ```
 
 It starts Expo with `REACT_NATIVE_PACKAGER_HOSTNAME` set to that IP. Once the
@@ -223,7 +223,7 @@ install.
 ```bash
 make android-apk                          # build only
 make android-apk ANDROID_ARGS="-Install"  # build and `adb install -r` on the phone
-make android-apk ANDROID_ARGS="-ApiUrl http://192.168.1.50:8000"
+make android-apk ANDROID_ARGS="-ApiUrl http://<PC-LAN-IP>:8000"
 make android-apk ANDROID_ARGS="-Clean"    # wipe the work dir, prebuild from scratch
 ```
 

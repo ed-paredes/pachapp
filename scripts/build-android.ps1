@@ -8,7 +8,7 @@
   project, runs assembleRelease and copies the APK. The release variant is
   signed with the debug keystore by the Expo template: fine for personal use.
 
-.PARAMETER Source   Repo root (default: the WSL checkout via \\wsl.localhost).
+.PARAMETER Source   Repo root (default: the checkout this script lives in).
 .PARAMETER WorkDir  Windows build directory.
 .PARAMETER ApiUrl   API base URL baked into the bundle (default: .env.lan).
 .PARAMETER Install  adb install -r on the USB-connected phone.
@@ -16,7 +16,7 @@
 .PARAMETER Abis     Native ABIs to build (default arm64-v8a, every modern phone).
 #>
 param(
-    [string]$Source = '\\wsl.localhost\Ubuntu-22.04\home\educcio\code\pachapp',
+    [string]$Source = (Split-Path -Parent $PSScriptRoot),
     [string]$WorkDir = (Join-Path $env:LOCALAPPDATA 'pachapp-android'),
     [string]$ApiUrl,
     [switch]$Install,
