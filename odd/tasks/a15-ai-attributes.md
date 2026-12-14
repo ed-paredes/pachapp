@@ -92,7 +92,7 @@ worktree `~/code/pachapp-worktrees/a15` (the main checkout is busy with `feat/of
   format, ty clean; pytest 487 passed.
 
 - 2026-10-04: T4 part 1 (parent): db backed up (`~/pachapp-data-test/db/pachapp.sqlite3.bak-pre-a15`), `make
-  backfill-ai ENV_FILE=/home/educcio/code/pachapp/.env.lan` on the owner's test wardrobe: processed=4, all 768-d
+  backfill-ai ENV_FILE=<repo>/.env.lan` on the owner's test wardrobe: processed=4, all 768-d
   embeddings, only empty fields filled, user values intact; it re-flagged 2 reviewed garments (low-confidence
   pattern). Owner decision: a garment already reviewed (`user_verified`) is filled but not sent back to review.
 - 2026-10-04: native review `c57d9cd..1ffbd64` (14 files, 1367 lines, medium), owner granted,
@@ -105,4 +105,4 @@ worktree `~/code/pachapp-worktrees/a15` (the main checkout is busy with `feat/of
 ## Next step
 
 T4 part 2: owner uploads a photo with the worker started from this worktree (`make run-worker
-ENV_FILE=/home/educcio/code/pachapp/.env.lan`) and checks Revisión; then PR and merge (owner's call).
+ENV_FILE=<repo>/.env.lan`) and checks Revisión; then PR and merge (owner's call).
