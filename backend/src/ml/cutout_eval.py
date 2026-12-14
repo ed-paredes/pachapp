@@ -10,8 +10,6 @@ Methods (default: all):
     birefnet+segformer-b2    ... SegFormer b2 clothes
     birefnet+u2net-cloth     ... rembg u2net_cloth_seg
     birefnet+fashn           ... FASHN Human Parser (SegFormer-B4, 18 classes)
-    birefnet+schp-atr        ... SCHP, ATR checkpoint (18 classes, pure-PyTorch network)
-    birefnet+schp-lip        ... SCHP, LIP checkpoint (20 classes)
 
 Every parser method runs once per photo and is combined with the matte in each of the
 `--mask-modes` (default both): "intersect" keeps only the garment's own parser classes,
@@ -71,7 +69,7 @@ logger = logging.getLogger(__name__)
 
 _EXTENSIONS = {".jpg", ".jpeg", ".png"}
 BASELINE = "birefnet"
-PARSER_KEYS = ("segformer-b3", "segformer-b2", "u2net-cloth", "fashn", "schp-atr", "schp-lip")
+PARSER_KEYS = ("segformer-b3", "segformer-b2", "u2net-cloth", "fashn")
 ALL_METHODS = (BASELINE, *(f"{BASELINE}+{k}" for k in PARSER_KEYS))
 THUMB_PX = 256
 
