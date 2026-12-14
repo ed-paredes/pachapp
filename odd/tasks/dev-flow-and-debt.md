@@ -68,4 +68,4 @@ Delivery: one PR, a commit per task.
 
 ## Next step
 
-PR. The owner keeps testing the try-on, ingestion (A14), AI attributes (T4) and Hoy (E4).
+PR. The owner keeps testing ingestion (A14), AI attributes (T4) and Hoy (E4).

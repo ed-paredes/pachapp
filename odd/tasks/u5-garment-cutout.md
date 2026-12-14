@@ -2,8 +2,8 @@
 
 ## Objective
 
-Cut out only the garment, not the person wearing it or other clothes, so the collage, the colours and the
-future virtual try-on (`docs/specs/09-virtual-tryon.md` §12.4) get clean garment images.
+Cut out only the garment, not the person wearing it or other clothes, so the collage and the colours get
+clean garment images.
 
 ## Problem / why
 

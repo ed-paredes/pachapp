@@ -241,7 +241,7 @@ def make_cutout_step(
 ) -> Step:
     """Build the step; the remover (and the parser, when given and enabled by
     `ml_garment_parse`) is created on first use and reused. Pass `engine` to keep a handle on
-    it (the try-on releases its models before CatVTON loads); the factories are then unused."""
+    it; the factories are then unused."""
     engine = engine or CutoutEngine(remover_factory, parser_factory)
 
     def cutout_step(ctx: StepContext) -> None:

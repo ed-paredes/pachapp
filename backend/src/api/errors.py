@@ -28,8 +28,6 @@ WEAR_LOG_CONFLICT = "WEAR_LOG_CONFLICT"  # FBH-REQ-007: the day is already logge
 WEAR_LOG_WRITE_FAILED = "WEAR_LOG_WRITE_FAILED"  # transient: nothing was logged
 WEAR_LOG_NOT_FOUND = "WEAR_LOG_NOT_FOUND"
 INVALID_WEAR_DATE = "INVALID_WEAR_DATE"  # a wear date cannot be in the future
-TRYON_DISABLED = "TRYON_DISABLED"  # the try-on is not part of this repository
-TRYON_NOT_FOUND = "TRYON_NOT_FOUND"
 
 
 class AppError(Exception):

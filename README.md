@@ -252,4 +252,4 @@ A step-by-step manual testing guide for Hito A (upload a photo, see the garment 
 
 ## License
 
-P'achapp's source code is released under the [MIT License](LICENSE). Third-party models and ML code keep their own licences, and some of them are non-commercial (the FASHN human parser, the try-on preview images): see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before any commercial use.
+P'achapp's source code is released under the [MIT License](LICENSE). Third-party models and ML code keep their own licences, and the FASHN human parser is non-commercial: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before any commercial use.

@@ -84,27 +84,9 @@ def test_upgrade_head_creates_all_tables(migrated_db: Path) -> None:
         "job",
         "setting",
         "ai_correction",
-        "tryon_renders",
     ):
         assert table in tables
-
-
-def test_tryon_renders_indexes_and_unique_cache_key(migrated_db: Path) -> None:
-    conn = _connect_with_fk_enforcement(migrated_db)
-    try:
-        indexes = _index_names(conn, "tryon_renders")
-        unique_cols = [
-            [col[2] for col in conn.execute(f"PRAGMA index_info({row[1]})")]
-            for row in conn.execute("PRAGMA index_list(tryon_renders)")
-            if row[2]
-        ]
-        columns = _column_names(conn, "tryon_renders")
-    finally:
-        conn.close()
-
-    assert "idx_tryon_renders_status" in indexes
-    assert ["cache_key"] in unique_cols
-    assert {"cache_key", "garment_ids", "skipped_garment_ids", "unsupported_garment_ids"} <= columns
+    assert "tryon_renders" not in tables
 
 
 def test_garment_columns_match_spec(migrated_db: Path) -> None:
@@ -182,8 +164,7 @@ def test_setting_singleton_row_seeded_with_spec_defaults(migrated_db: Path) -> N
     assert row["duplicate_warning_threshold"] == 0.92
     assert row["needs_review_threshold"] == 0.7
     assert row["color_review_threshold"] == 0.7
-    assert row["tryon_gender"] == "woman"
-    assert row["tryon_skin_tone"] == 3
+    assert "tryon_gender" not in row
     assert row["updated_at"] is not None
 
 
@@ -263,26 +244,27 @@ def test_outfit_rating_check_constraint_rejects_out_of_range(migrated_db: Path) 
         conn.close()
 
 
-def test_model_settings_migration_defaults_the_existing_row_and_drops_on_downgrade(
-    migrated_db: Path,
-) -> None:
+def test_drop_tryon_migration_round_trips(migrated_db: Path) -> None:
+    """The try-on table and the model settings come back on downgrade and go again on upgrade."""
     cfg = _alembic_config()
-    command.downgrade(cfg, "c4e8f21a6d93")
+    command.downgrade(cfg, "d5f1a9b73e20")
     conn = sqlite3.connect(migrated_db)
     try:
-        columns = {r[1] for r in conn.execute("PRAGMA table_info(setting)")}
-        assert not columns & {"tryon_gender", "tryon_skin_tone"}
-        assert conn.execute("SELECT count(*) FROM setting").fetchone() == (1,)
-    finally:
-        conn.close()
-
-    command.upgrade(cfg, "head")
-    conn = sqlite3.connect(migrated_db)
-    try:
+        assert "tryon_renders" in _table_names(conn)
         row = conn.execute("SELECT tryon_gender, tryon_skin_tone FROM setting").fetchall()
     finally:
         conn.close()
     assert row == [("woman", 3)]
+
+    command.upgrade(cfg, "head")
+    conn = sqlite3.connect(migrated_db)
+    try:
+        assert "tryon_renders" not in _table_names(conn)
+        columns = _column_names(conn, "setting")
+        assert conn.execute("SELECT count(*) FROM setting").fetchone() == (1,)
+    finally:
+        conn.close()
+    assert not columns & {"tryon_gender", "tryon_skin_tone"}
 
 
 def test_downgrade_then_upgrade_round_trip(migrated_db: Path) -> None:
